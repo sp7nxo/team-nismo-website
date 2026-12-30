@@ -878,30 +878,22 @@ html:not(.nosd) .nav{animation:none}
 .bj-facts dd{margin:var(--s1) 0 0;color:#c9d7ff;font-size:var(--fs-s);line-height:1.4}
 .bjb{background:#fff;color:var(--bjd);box-shadow:none}
 @media(hover:hover){.bjb:hover{transform:translateY(-1px)}}
-.bj-map{padding:var(--s4);border-radius:var(--R);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.bj-svg{display:block;width:100%;height:auto;max-height:560px;overflow:visible;font-family:Archivo,sans-serif}
-.bj-svg .land{fill:rgba(159,188,255,.16);stroke:#9fbcff;stroke-width:1.6;stroke-linejoin:round}
-.bj-svg .cty circle{fill:#9fbcff;opacity:.6}
-.bj-svg .cty text{fill:#9fbcff;font-size:13px;opacity:.8}
-.bj-svg .rt{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75}
-.bj-svg .go{fill:var(--o)}
-.bj-svg .pin .dot{fill:#fff;stroke:#1d4ed8;stroke-width:3}
-.bj-svg .kp .dot{fill:var(--o);stroke:#fff;stroke-width:2.5}
-.bj-svg .ring{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:bjring 2.4s var(--e) infinite}
-@keyframes bjring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-.bj-svg .lb{fill:#fff;font-size:17px}
-.bj-svg .lb.b{font-weight:700}
-.bj-svg .lb.s{fill:#c9d7ff;font-size:13px}
-.bj-svg .lb.o{fill:#ffb27a}
-.bj-svg .sea{fill:#9fbcff;font-size:13px;font-style:italic;opacity:.75}
-.bj-svg text{paint-order:stroke;stroke:var(--bjd);stroke-width:4px;stroke-linejoin:round}
+.bj-plate{display:grid;gap:var(--s3)}
+.bj-pl{padding:24px 32px 28px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 5px #1e285a,0 30px 60px -30px rgba(0,0,0,.65)}
+.bj-pb{margin:0 0 12px;text-align:center;color:#1e285a;font-weight:800;font-stretch:110%;font-size:15px;letter-spacing:.32em;text-transform:uppercase}
+.bj-pl img{display:block;width:100%;height:auto;max-width:480px;margin:0 auto}
+.bj-where{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.bj-where li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s3);align-items:baseline;padding:var(--s3) var(--s4);border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.bj-where b{font-weight:700}
+.bj-where span{color:#c9d7ff;line-height:1.4}
+.bj-facts dl>div.wide{grid-column:1/-1}
 @media(max-width:900px){.bj-top,.bj-about{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
  .bj-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s6)}
  .bj-ph.a{grid-column:1/3;grid-row:auto}.bj-ph.b{grid-column:1;grid-row:auto;aspect-ratio:1/1}.bj-ph.c{grid-column:2;grid-row:auto}
  .bj-story{grid-column:1/3;grid-row:auto}.bj-story p{font-size:var(--fs-m)}
  .bj-about{margin-top:var(--s6)}}
-@media(max-width:560px){.bj-facts dl{gap:var(--s2)}.bj-facts dl>div{padding:var(--s3)}.bj-facts .bjb{width:100%}.bj-map{padding:var(--s2)}}
-@media(prefers-reduced-motion:reduce){.bj.in .bj-car img{animation:none}.bj-svg .ring{animation:none;opacity:0}}
+@media(max-width:560px){.bj-facts dl{gap:var(--s2)}.bj-facts dl>div{padding:var(--s3)}.bj-facts .bjb{width:100%}.bj-pl{padding:16px 16px 24px}.bj-pb{font-size:13px}.bj-where li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){.bj.in .bj-car img{animation:none}}
 /* the taken title package */
 .tier.taken strong{font-size:var(--fs-m);color:#1d4ed8}
 .tier.taken .only{background:#1d4ed8;color:#fff}
@@ -952,24 +944,17 @@ html:not(.nosd) .nav{animation:none}
 <li><b>Latest</b><p>Blue Jays School System joins as our title sponsor</p><a href="#bluejays">Meet Blue Jays</a></li></ul></div></section>
 
 <section class="band bj" id="bluejays" aria-labelledby="bjh"><div class="wrap">
-<div class="bj-top"><div class="bj-hd"><p class="bj-k">Our title sponsor</p><h2 id="bjh">Powered by Blue&nbsp;Jays</h2><p class="lede">Blue Jays School System, from Latifabad in Hyderabad, is the title sponsor of Team NISMO for Race Pakistan 2027. Their name rides on both sides of our car.</p></div>
-<div class="bj-car" aria-hidden="true"><img src="img/bj-car.webp" alt="The Team NISMO car in molten orange with Blue Jays on its side" width="1200" height="598"></div></div>
+<div class="bj-top"><div class="bj-hd"><p class="bj-k">Our title sponsor</p><h2 id="bjh">Powered by Blue&nbsp;Jays</h2><p class="lede">Blue Jays School System is the title sponsor of Team NISMO for Race Pakistan 2027. Their logo rides on both sides of our car, under the words Powered by.</p></div>
+<div class="bj-car" aria-hidden="true"><img src="img/bj-car.webp" alt="The Team NISMO car in molten orange, powered by Blue Jays on its side" width="1200" height="593"></div></div>
 <div class="bj-grid"><figure class="bj-ph a"><img src="img/bj-pitch.webp" alt="Our team pitching the car to two members of the Blue Jays team" width="1280" height="853"></figure>
 <figure class="bj-ph b"><img src="img/bj-review.webp" alt="A Blue Jays representative looking over our car's design on a laptop" width="1160" height="870"></figure>
-<figure class="bj-ph c"><img src="img/bj-team.webp" alt="Team NISMO listening during the meeting with Blue Jays" width="1200" height="900"></figure>
+<figure class="bj-ph c"><img src="img/bj-team.webp" alt="Team NISMO talking through the plan with Blue Jays" width="960" height="960"></figure>
 <div class="bj-story"><h3>How it started</h3><p>We sat down with the Blue Jays team, showed them the car's design on a laptop and talked through our plan for Karachi. Now we race as Team NISMO, powered by Blue Jays.</p></div></div>
-<div class="bj-about"><div class="bj-facts"><h3>About Blue Jays</h3><p>A school system in Hyderabad with junior and senior campuses, built around one vision: quality education and the growth of the whole student.</p>
-<dl><div><dt>3</dt><dd>campuses in Hyderabad</dd></div><div><dt>IGCSE</dt><dd>Pearson Edexcel certified teachers</dd></div><div><dt>Partner</dt><dd>school of the British Council</dd></div><div><dt>A Levels</dt><dd>where our Ahmed Mujtaba studied</dd></div></dl>
+<div class="bj-about"><div class="bj-facts"><h3>About Blue Jays</h3><p>A school system built around one vision: quality education and the growth of the whole student. Our title sponsor is its A Level campus.</p>
+<dl><div><dt>A Levels</dt><dd>Our sponsor is the Blue Jays A Level campus</dd></div><div><dt>3</dt><dd>campuses, one vision</dd></div><div class="wide"><dt>One of us</dt><dd>Ahmed Mujtaba did his A Levels at Blue Jays</dd></div></dl>
 <a class="btn bjb" href="https://www.facebook.com/BlueJaysEdu/" target="_blank" rel="noopener">Blue Jays on Facebook</a></div>
-<div class="bj-map"><svg class="bj-svg" viewBox="-14 -14 430 500" role="img" aria-labelledby="bjmt"><title id="bjmt">Map of Sindh: Blue Jays School System in Latifabad, Hyderabad, and Race Pakistan 2027 in Karachi</title>
-<path class="land" d="M1.6,356.8L0.0,360.4L0.4,362.9L2.7,364.7L14.0,364.7L25.8,370.1L31.9,369.7L34.2,368.2L42.7,376.3L45.1,376.6L46.1,378.9L44.6,383.6L44.4,395.2L53.7,409.4L56.2,417.5L58.1,433.0L60.8,441.2L71.3,457.8L80.7,465.5L86.4,468.4L92.8,468.4L101.7,471.7L103.9,471.7L105.7,469.6L107.7,461.9L109.5,462.1L111.0,468.2L121.3,475.5L123.4,474.8L125.0,463.7L126.9,465.6L133.1,465.7L139.2,461.9L144.0,460.6L145.5,458.4L149.7,457.7L150.4,454.4L153.9,451.7L155.6,454.1L158.6,454.8L187.7,454.0L188.3,420.7L193.7,420.9L195.4,422.4L195.2,426.5L197.3,427.5L198.9,427.1L200.5,423.4L203.4,421.3L207.2,426.5L210.6,426.7L217.5,422.8L221.9,424.7L228.8,425.6L232.9,423.1L237.2,422.7L258.1,424.5L264.1,421.3L272.7,431.5L275.5,432.6L302.9,433.0L307.2,430.8L311.7,420.6L327.2,415.6L335.1,414.4L345.9,409.4L350.4,409.1L352.4,410.5L351.6,422.8L352.6,425.0L356.1,427.4L369.9,428.3L376.8,427.1L380.6,423.8L384.9,416.3L388.0,414.8L395.2,414.6L399.9,409.4L399.3,406.4L392.1,405.5L390.2,401.5L389.6,393.1L390.8,387.3L395.9,383.4L395.5,377.4L383.0,354.3L380.6,346.1L380.0,336.3L378.5,333.5L367.0,322.7L364.8,319.9L363.6,314.8L358.7,310.1L357.5,279.5L355.1,277.2L352.3,276.9L349.3,278.4L338.8,279.3L322.4,277.9L320.8,272.4L308.1,259.6L305.7,254.9L303.5,243.1L309.5,232.2L311.4,226.2L310.8,220.4L313.2,214.9L312.5,195.4L309.6,191.0L301.2,187.2L292.8,190.3L279.3,189.7L269.0,181.2L253.7,174.2L251.1,171.6L251.9,147.7L257.0,132.7L263.4,124.5L276.6,111.8L281.9,108.7L296.5,90.4L300.3,84.3L304.0,72.8L310.1,63.9L307.8,59.8L303.2,58.6L296.4,52.4L295.2,46.6L287.4,40.3L285.9,36.9L285.2,22.6L282.8,19.5L281.1,8.8L274.4,5.1L266.5,4.8L260.1,0.0L255.9,0.0L252.5,0.4L247.7,5.1L242.9,7.1L217.2,7.1L167.4,10.3L162.2,14.8L158.7,24.7L156.4,26.4L146.0,28.4L122.7,46.9L118.3,52.9L107.4,56.6L105.2,61.1L91.9,60.8L84.3,64.6L71.4,63.9L70.3,72.2L68.3,72.8L68.2,79.4L65.8,83.0L63.8,83.8L61.9,88.5L58.6,92.1L57.5,96.3L51.1,104.2L50.7,118.4L47.7,123.9L47.7,134.2L50.4,140.1L50.4,150.1L47.9,156.9L47.9,176.6L45.4,188.2L51.0,208.7L61.1,225.0L65.6,237.9L71.0,245.3L70.8,275.8L60.9,289.0L59.4,294.4L55.8,295.8L55.4,297.7L49.4,303.2L46.4,309.6L45.3,318.3L43.1,324.0L40.6,328.2L31.9,335.7L30.0,345.3L28.4,347.4L26.4,348.8L17.7,349.4L16.0,352.6L4.4,357.1L1.6,356.8Z"/><g class="cty"><circle cx="197.1" cy="76.8" r="3.5"/><text x="205.1" y="80.8">Sukkur</text></g><g class="cty"><circle cx="139.1" cy="91.7" r="3.5"/><text x="147.1" y="95.7">Larkana</text></g><g class="cty"><circle cx="156.7" cy="223.4" r="3.5"/><text x="164.7" y="227.4">Nawabshah</text></g>
-<path class="rt" id="bjrt" d="M153.0,310.1 C113.0,316.1 80.5,336.2 30.5,362.2"/>
-<circle class="go" r="5"><animateMotion dur="3.6s" repeatCount="indefinite" path="M153.0,310.1 C113.0,316.1 80.5,336.2 30.5,362.2" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/></circle>
-<g class="pin bjp" transform="translate(153.0 310.1)"><circle class="ring" r="9"/><circle class="dot" r="7"/></g>
-<g class="pin kp" transform="translate(30.5 362.2)"><circle class="dot" r="6"/></g>
-<text class="lb b" x="169.0" y="300.1">Blue Jays School System</text><text class="lb s" x="169.0" y="320.1">Latifabad, Hyderabad</text>
-<text class="lb b o" x="40.5" y="388.2">Race Pakistan 2027</text><text class="lb s" x="40.5" y="407.2">Expo Centre, Karachi</text>
-<text class="sea" x="0" y="462">Arabian Sea</text></svg></div></div></div></section>
+<div class="bj-plate"><div class="bj-pl"><p class="bj-pb">Powered by</p><img src="img/bluejays-logo.png" alt="Blue Jays School System" width="1200" height="291"></div>
+<ul class="bj-where"><li><b>On the car</b><span>Their plate rides on both sides, above our NISMO logo</span></li><li><b>On the team</b><span>Their logo goes on our race shirts</span></li><li><b>In our name</b><span>We race as Team NISMO, powered by Blue Jays</span></li></ul></div></div></div></section>
 
 <section class="band" id="dash" aria-labelledby="dh"><div class="wrap"><div class="hd"><h2 id="dh">Quicker off the line than an F1 car</h2><div><p>Over the first 20 metres, a light car with a gas cartridge can beat cars with far more power. Watch the comparison in real time.</p>
 <div class="act2"><button class="btn hot pgb" id="dashgo" data-label="Hold to fire" data-hold="750" aria-describedby="dhint"><span class="bg"></span><span class="fill"></span><span class="lbl">Hold to fire</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="pbar"><i></i></span></button><span class="hint2" id="dhint">Press and hold to fire the CO<sub>2</sub> cartridge</span><button class="tog" id="lsnd" role="switch" aria-checked="false"><span class="tl">Launch sound</span><span class="tt"><span class="kn"><i></i></span></span></button></div></div></div>

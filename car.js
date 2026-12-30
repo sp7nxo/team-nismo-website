@@ -29,19 +29,26 @@ function load(progress=()=>{}){if(cache){cache.then(()=>progress(1));return cach
   for(let i=0;i<a.position.count;i+=3){if(sx*a.normal.getX(i)<.45)continue;for(let j=i;j<i+3;j++){Q.push(a.position.getX(j),a.position.getY(j),a.position.getZ(j));QN.push(a.normal.getX(j),a.normal.getY(j),a.normal.getZ(j));QU.push(a.uv.getX(j),a.uv.getY(j))}}}
  const d=new T.BufferGeometry();d.setAttribute('position',new T.BufferAttribute(new Float32Array(Q),3));d.setAttribute('normal',new T.BufferAttribute(new Float32Array(QN),3));d.setAttribute('uv',new T.BufferAttribute(new Float32Array(QU),2));G.decal=d;
  /* title sponsor: Blue Jays on both sides, ahead of the NISMO logo */
- {const P=[],PN=[],PU=[];for(const sx of[1,-1]){const g=new T.DecalGeometry(tmp,new T.Vector3(sx,1.5,0),new T.Euler(0,sx*84*D,0),new T.Vector3(2.3,.56,2.6)),a=g.attributes;
+ {const P=[],PN=[],PU=[],BX=window.__bjBox||[1.69,.15,3.1,.8,84];for(const sx of[1,-1]){const g=new T.DecalGeometry(tmp,new T.Vector3(sx,BX[0],BX[1]),new T.Euler(0,sx*BX[4]*D,0),new T.Vector3(BX[2],BX[3],2.6)),a=g.attributes;
   for(let i=0;i<a.position.count;i+=3){if(sx*a.normal.getX(i)<.5||Math.abs(a.normal.getY(i))>.8||a.position.getY(i)+a.position.getY(i+1)+a.position.getY(i+2)<3.9||sx*(a.position.getX(i)+a.position.getX(i+1)+a.position.getX(i+2))>3.9)continue;for(let j=i;j<i+3;j++){P.push(a.position.getX(j),a.position.getY(j),a.position.getZ(j));PN.push(a.normal.getX(j),a.normal.getY(j),a.normal.getZ(j));PU.push(a.uv.getX(j),a.uv.getY(j))}}}
   const e=new T.BufferGeometry();e.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));e.setAttribute('normal',new T.BufferAttribute(new Float32Array(PN),3));e.setAttribute('uv',new T.BufferAttribute(new Float32Array(PU),2));G.sponsor=e}
  G.gas=new T.LatheGeometry([[0,4.93],[.17,4.93],[.19,4.9],[.19,4.72],[.26,4.6],[.4,4.45],[.455,4.25],[.46,4],[.46,2.4]].map(v=>new T.Vector2(v[0],v[1])),36).rotateX(-Math.PI/2).translate(0,1.735,0);
  return G})()}
-/* Blue Jays name for the car. Their own logo file replaces the lettering when it is added as img/bluejays-logo.png and BJ_LOGO is set. */
-const BJ_LOGO='';
-function sponsorTex(){const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d'),t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
- const draw=()=>{x.clearRect(0,0,1024,256);x.lineJoin='round';x.textAlign='center';x.textBaseline='middle';try{x.fontStretch='expanded'}catch(e){}
-  x.font='800 150px Archivo, sans-serif';const w=x.measureText('BLUE JAYS').width,k=Math.min(1,960/w);x.setTransform(k,0,0,1,512*(1-k),0);
-  x.lineWidth=22;x.strokeStyle='#ffffff';x.strokeText('BLUE JAYS',512,134);x.fillStyle='#1d4ed8';x.fillText('BLUE JAYS',512,134);x.setTransform(1,0,0,1,0,0);t.needsUpdate=true};
- draw();if(document.fonts&&document.fonts.load)document.fonts.load('800 150px Archivo').then(draw,()=>{});
- if(BJ_LOGO){const im=new Image();im.onload=()=>{x.clearRect(0,0,1024,256);const r=Math.min(1000/im.width,240/im.height);x.drawImage(im,512-im.width*r/2,128-im.height*r/2,im.width*r,im.height*r);t.needsUpdate=true};im.src=A(BJ_LOGO)}
+/* Title sponsor plate: POWERED BY over the Blue Jays School System logo, on a white plate with a navy keyline. */
+const BJ_LOGO='img/bluejays-logo.png';
+function sponsorTex(){const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d'),t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;let logo=null;
+ const rr=(X,Y,W,H,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()};
+ const draw=()=>{x.clearRect(0,0,1024,256);
+  if(window.__bjGrid){x.fillStyle='#fff';x.fillRect(0,0,1024,256);x.fillStyle='#000';x.font='bold 22px sans-serif';for(let i=0;i<=1024;i+=64){x.fillRect(i,0,3,256);x.fillText(i,i+4,22)}for(let j=0;j<=256;j+=32){x.fillRect(0,j,1024,3);x.fillText(j,4,j-4)}t.needsUpdate=true;return}
+  const P=window.__bjPlate||[196,32,736,188],cx=P[0]+P[2]/2;rr(P[0],P[1],P[2],P[3],24);x.fillStyle='#ffffff';x.fill();x.lineWidth=7;x.strokeStyle='#1e285a';x.stroke();
+  x.fillStyle='#1e285a';x.textAlign='center';x.textBaseline='middle';x.font='800 33px Archivo, sans-serif';try{x.letterSpacing='10px'}catch(e){}
+  x.fillText('POWERED BY',cx+5,P[1]+38);try{x.letterSpacing='0px'}catch(e){}
+  const top=P[1]+64,hh=P[1]+P[3]-18-top;
+  if(logo){const r=Math.min((P[2]-56)/logo.width,hh/logo.height),w=logo.width*r,h=logo.height*r;x.drawImage(logo,cx-w/2,top+hh/2-h/2,w,h)}
+  else{x.font='800 84px Archivo, sans-serif';x.fillStyle='#1496d7';x.fillText('BLUE JAYS',cx,top+hh/2)}
+  t.needsUpdate=true};
+ draw();if(document.fonts&&document.fonts.load)document.fonts.load('800 26px Archivo').then(draw,()=>{});
+ if(BJ_LOGO){const im=new Image();im.onload=()=>{logo=im;draw()};im.src=A(BJ_LOGO)}
  return t}
 let sharedSponsor=null;
 function logoTex(w=1024){const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*.2256);const x=c.getContext('2d'),k=w/4793;x.setTransform(k,0,0,k,-97*k,-120*k);x.fillStyle='#fff';x.fill(new Path2D(LOGO),'evenodd');const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
@@ -76,7 +83,7 @@ function build(G,mirror){const car=new T.Group(),M={body:paint('body',mirror),tr
  M.decal=new T.MeshPhysicalMaterial({map:sharedLogo||(sharedLogo=logoTex()),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,roughness:.25,clearcoat:1,envMapIntensity:.6});
  if(mirror)M.decal.onBeforeCompile=s=>{s.fragmentShader=mir(s.fragmentShader,s)};
  const dc=add(G.decal,M.decal);dc.renderOrder=2;
- if(G.sponsor){M.sponsor=new T.MeshPhysicalMaterial({map:sharedSponsor||(sharedSponsor=sponsorTex()),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,roughness:.25,clearcoat:1,envMapIntensity:.6});
+ if(G.sponsor){{const st=sharedSponsor||(sharedSponsor=sponsorTex());M.sponsor=new T.MeshPhysicalMaterial({map:st,emissiveMap:st,emissive:0xffffff,emissiveIntensity:.12,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,roughness:.45,clearcoat:.3,clearcoatRoughness:.3,envMapIntensity:.18})}
   if(mirror)M.sponsor.onBeforeCompile=s=>{s.fragmentShader=mir(s.fragmentShader,s)};const sp=add(G.sponsor,M.sponsor);sp.renderOrder=2}
  const set=(k,instant)=>{const p=PAINT[k];for(const[n,c]of[['body',p.body],['trim',p.trim]]){const u=M[n].userData.u;u.cA.value.copy(u.cB.value);u.pA.value.copy(u.pB.value);u.cB.value.copy(lin(c));n==='body'?u.pB.value.set(p.metal,p.rough,p.fade,1):u.pB.value.set(k==='pearl'||k==='chrome'?.65:.1,.14,0,1);if(instant){u.sw.value=9;u.on.value=0}else{u.sw.value=-7;u.on.value=1}}
   if(instant)M.decal.color.set(p.logo);if(M.fillB){M.fillB.color.set(p.body);M.fillT.color.set(p.trim)}car.userData.logo=lin(p.logo)};

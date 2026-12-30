@@ -272,5 +272,5 @@ if(!still.matches&&fine.matches){const s=document.createElement('div');s.classNa
   ['Our road to Karachi','From finding the race to the start line','timeline journey road story history progress',open('team',()=>$('road').scrollIntoView({block:'center'}))])}
 /* ---------- title sponsor: the car drives in once; the map route rests under reduced motion ---------- */
 {const bj=$('bluejays');if(bj){if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){bj.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(bj)}else bj.classList.add('in');
- const svg=bj.querySelector('.bj-svg'),rest=()=>{if(!svg||!svg.pauseAnimations)return;if(still.matches){svg.pauseAnimations();svg.setCurrentTime(0)}else svg.unpauseAnimations()};rest();still.addEventListener&&still.addEventListener('change',rest)}}
+}}
 }
