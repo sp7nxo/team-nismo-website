@@ -14,7 +14,7 @@ const BIO={'mustafa-ali':[UNI('Mechatronics Engineering','108'),'Ghulam Nabi tol
  'ahmed-raza-siyal':[UNI('Civil Engineering','213'),'Mustafa’s close friend. His one condition for joining: if we register, we register to win.'],
  'shahzaib-ali':[UNI('Mechatronics Engineering','24'),'Ghulam Nabi’s classmate, and one of the first three to sign up.'],
  'ghulam-nabi':[UNI('Mechatronics Engineering','23'),'He found Race Pakistan online and told his classmates Mustafa and Shahzaib. That is how NISMO started.'],
- 'ahmed-mujtaba':[[['Education','A Level graduate, Bluejays'],['Ambition','Aspiring mathematician']],'Farhan’s cousin, who joined straight after finishing his A Levels.'],
+ 'ahmed-mujtaba':[[['Education','A Level graduate, Blue Jays'],['Ambition','Aspiring mathematician']],'Farhan’s cousin, who joined straight after finishing his A Levels.'],
  'farhan-ahmed':[UNI('Mechatronics Engineering','20'),'Mustafa’s classmate. He joined and brought his cousin Ahmed Mujtaba.']};
 const SPOT=['Large logo on the side of the car, and our team name carries yours.','Small logo on the side of the car.','Not on the car. Your logo goes on our event board at the stand.'];
 const TYPES={
@@ -36,10 +36,10 @@ function render(t,k){
    <div class="more"><button class="mmore-b" type="button" data-more aria-expanded="false" aria-controls="mmore">More details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="mmore" id="mmore" hidden><h2>How they joined</h2><p>${b[1]}</p></div></div>
   <div class="pg-act">${k==='mustafa-ali'?'<button class="btn hot" type="button" data-ask="0">Talk to Mustafa about sponsoring</button><button class="btn" type="button" data-card>Save team card</button>':'<button class="btn hot" type="button" data-card>Save team card</button>'}</div>`}
  if(t==='package'){const j=N.TIERS.findIndex(x=>x[0].toLowerCase()===k),x=N.TIERS[j];title=x[0]+' package';
-  h=`<article class="pg pg-pack"><div class="pk-hero ${k}" data-vt="shot"><h1 id="pgh" tabindex="-1" data-vt="title">${x[0]}</h1><strong data-vt="price">PKR ${x[1]}</strong><p>For one season${j===0?'. There is only one title partner.':'.'}</p></div>
+  h=`<article class="pg pg-pack"><div class="pk-hero ${k}${x[4]?' taken':''}" data-vt="shot"><h1 id="pgh" tabindex="-1" data-vt="title">${x[0]}</h1><strong data-vt="price">${x[4]?'Taken by '+x[4]:'PKR '+x[1]}</strong><p>${x[4]?'Our title partner for Race Pakistan 2027.':'For one season'+(j===0?'. There is only one title partner.':'.')}</p></div>
   <div class="pk-body"><section><h2>What you get</h2><ul class="ticks">${x[2].map(y=>`<li>${y}</li>`).join('')}</ul></section>
-  <section><h2>Where your logo goes</h2><p>${SPOT[j]}</p><div class="pk-mock s${j}" aria-hidden="true"><img src="${A('img/side.webp')}" alt="">${j<2?'<span class="pk-logo">Your logo</span>':'<span class="pk-board">Your logo</span>'}</div></section></div>
-  <div class="pg-info" style="padding:24px"><div class="pg-act" style="margin:0"><button class="btn hot" type="button" data-ask="${j}">Ask about ${x[0]}</button><a class="btn" href="${A('docs/NISMO-sponsorship-proposal.pdf')}" data-pdf>Download the proposal</a></div>`}
+  <section><h2>Where your logo goes</h2><p>${SPOT[j]}</p><div class="pk-mock s${j}" aria-hidden="true"><img src="${A('img/side.webp')}" alt="">${j<2?`<span class="pk-logo">${x[4]?'Blue Jays':'Your logo'}</span>`:'<span class="pk-board">Your logo</span>'}</div></section></div>
+  <div class="pg-info" style="padding:24px"><div class="pg-act" style="margin:0">${x[4]?'<a class="btn hot" href="#bluejays" data-home>Meet Blue Jays</a>':`<button class="btn hot" type="button" data-ask="${j}">Ask about ${x[0]}</button>`}<a class="btn" href="${A('docs/NISMO-sponsorship-proposal.pdf')}" data-pdf>Download the proposal</a></div>`}
  h+=`<nav class="pg-nav" aria-label="More">${['Previous','Next'].map((w,d)=>{const to=d?next:prev;return to?`<a class="btn" href="#/${t}/${to}" data-step="${d?1:-1}">${w}</a>`:`<span class="btn" aria-hidden="true" disabled>${w}</span>`}).join('')}</nav></div></article>`;
  pgb.innerHTML=h;back.querySelector('span').textContent=T.back;back.href='#'+T.home;crumb.textContent=`${T.noun} ${i+1} of ${L.length}`;document.title=`${title} | Team NISMO`;
  const lk=pgb.querySelector('[data-like]');if(lk)lk.addEventListener('click',()=>{const on=N.like(k);UI.heartSet(lk,on,!still.matches);lk.nextElementSibling.textContent=on?'In your favourites':'Tap the heart to keep it in your favourites';if(on&&!still.matches)burst(lk)});

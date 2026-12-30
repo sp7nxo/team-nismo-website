@@ -14,7 +14,7 @@ const POINTS=[['Racing',300,'Three official runs, scored on the average time.'],
 const TEAM=[['mustafa-ali','Mustafa Ali','Team Lead and Sponsorship Manager'],['ahmed-mujtaba','Ahmed Mujtaba','Technical Lead and Business Strategist'],['shahzaib-ali','Shahzaib Ali','Media and Marketing Head'],['ahmed-raza-siyal','Ahmed Raza Siyal','Financial Manager'],['ghulam-nabi','Ghulam Nabi','Manufacturing and CAD'],['farhan-ahmed','Farhan Ahmed','Manufacturing and CAD']];
 const STORY=[['Finding the race','Ghulam Nabi, a Mechatronics student at MUET, came across Race Pakistan and told his classmates Mustafa and Shahzaib.'],['Setting the goal','Mustafa called Ahmed Raza, who studies Civil Engineering at MUET. His one condition: if we register, we register to win.'],['Completing the team','Classmate Farhan joined and brought his cousin Ahmed Mujtaba, fresh from his A Levels. Six members, each with a role.']];
 const TIERS=[
- ['Inferno','90,000',['Title partner: “Team NISMO, powered by” your brand','More posts and mentions than any other sponsor','Larger logo on the team shirt','Logo on our team cars and builds','Dedicated content and feature posts','Top visibility at all events'],b=>'Title partner. We race as Team NISMO, powered by '+b+'.'],
+ ['Inferno','90,000',['Title partner: “Team NISMO, powered by” your brand','More posts and mentions than any other sponsor','Larger logo on the team shirt','Logo on our team cars and builds','Dedicated content and feature posts','Top visibility at all events'],b=>'Title partner. We race as Team NISMO, powered by '+b+'.','Blue Jays School System'],
  ['Flame','65,000',['Brand mention in team content','Regular posts and features on our channels','Logo on the team shirt','Small logo on our team cars','Visibility at major events'],b=>b+' on the team shirt, with a small logo on the car.'],
  ['Spark','30,000',['Brand mention in selected posts','Social media shoutouts on a couple of occasions','Logo displayed at events'],b=>b+' displayed at our events and mentioned in selected posts.']];
 const PICS=[['g8','All four paint finishes side by side',1],['g2','White car from the side in an orange studio',0,'50% 70%'],['g3','Rear of the orange car with the CO₂ cartridge in place',0,'50% 80%'],['g4','Chrome nose and front wing',0,'50% 62%'],['g7','White-to-orange car from above'],['g10','White car seen head on',0,'50% 56%'],['g5','Orange side panel with the NISMO logo',0,'50% 70%'],['g1','Orange car in front of a glowing sun',1],['g6','Rear wing and back wheel of the white car',0,'50% 60%'],['g9','The orange car at speed between two light strips']];
@@ -29,8 +29,8 @@ $('hots').innerHTML=PARTS.map((p,i)=>`<button data-part="${p[0]}" aria-pressed="
 $('pts').innerHTML=POINTS.map((p,k)=>`<li><span>${p[0]}</span><em>${p[1]}</em><small>${p[2]}</small><u><i style="--w:${p[1]/3}%;--k:${k}"></i></u></li>`).join('');
 $('crew').innerHTML=TEAM.map(t=>`<li><a class="mem" href="#/team/${t[0]}"><div class="ph sk"><img src="${A('img/'+t[0]+'.webp')}" alt="" width="560" height="700"></div><h3>${t[1]}</h3><p>${t[2]}</p></a></li>`).join('');
 if($('how'))$('how').innerHTML=STORY.map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('');
-$('tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier" style="--i:${i}" data-k="${t[0].toLowerCase()}"><h3><a class="stretch" href="#/package/${t[0].toLowerCase()}">${t[0]}</a></h3><strong>PKR ${t[1]}</strong><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${i?' mag':' hot'}" type="button" data-sheet="${i}">Ask about ${t[0]}</button></div>`).join('');
-$('pick').lastElementChild.innerHTML=TIERS.map((t,i)=>`<label><input type="radio" name="tier" id="tier-${i}" value="${i}"${i?'':' checked'}>${t[0]}</label>`).join('');
+$('tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier${t[4]?' taken':''}" style="--i:${i}" data-k="${t[0].toLowerCase()}"><h3><a class="stretch" href="#/package/${t[0].toLowerCase()}">${t[0]}</a></h3><strong>${t[4]?'Taken by '+t[4]:'PKR '+t[1]}</strong><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul>${t[4]?'<a class="btn" href="#bluejays">Meet our title sponsor</a>':`<button class="btn${i===1?' hot':' mag'}" type="button" data-sheet="${i}">Ask about ${t[0]}</button>`}</div>`).join('');
+{const open=TIERS.map((t,i)=>i).filter(i=>!TIERS[i][4]);$('pick').lastElementChild.innerHTML=open.map((i,n)=>`<label><input type="radio" name="tier" id="tier-${i}" value="${i}"${n?'':' checked'}>${TIERS[i][0]}</label>`).join('')}
 $('lanes').innerHTML=DASH.map(d=>{const t=d[1].toFixed(d[3]?1:2).replace(/(\.\d)0$/,'$1')+' s';return`<li${d[3]?' class="me"':''}><span class="nm">${d[0]}</span><div class="tk"><div class="run"><span class="tr"></span>${d[2]?`<img src="${A('img/'+d[2])}" alt="">`:RUNNER}</div></div><b class="tm" data-t="${t}">${t}</b></li>`}).join('');
 
 /* tap pill glide on every segmented control */
@@ -93,8 +93,8 @@ $('burger').onclick=()=>menu(!nav.classList.contains('open'));$('menu').onclick=
 const uline=document.createElement('span');uline.className='uline';uline.setAttribute('aria-hidden','true');$('menu').append(uline);
 const links=[...$('menu').querySelectorAll('a')];let curA=null;
 function sweep(a){curA=a;if(!a){uline.classList.remove('on');return}const first=!uline.classList.contains('on');if(first)uline.style.transition='none';uline.style.setProperty('--ux',a.offsetLeft+'px');uline.style.setProperty('--us',(a.offsetWidth/100).toFixed(3));uline.classList.add('on');if(first){void uline.offsetWidth;uline.style.transition=''}}
-const MAP={weight:'car','parts-s':'car',dash:'car',vote:'gallery',lines:'gallery',faq:'sponsors',contact:'sponsors'},spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const a=links.find(x=>x.hash==='#'+(MAP[e.target.id]||e.target.id))||null;for(const x of links)x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current');sweep(a)}},{rootMargin:'-45% 0px -50%'});
-for(const i of['home','car','weight','parts-s','dash','arcade','gallery','vote','lines','team','race','sponsors','faq','contact'])spy.observe($(i));
+const MAP={weight:'car','parts-s':'car',bluejays:'sponsors',dash:'car',vote:'gallery',lines:'gallery',faq:'sponsors',contact:'sponsors'},spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const a=links.find(x=>x.hash==='#'+(MAP[e.target.id]||e.target.id))||null;for(const x of links)x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current');sweep(a)}},{rootMargin:'-45% 0px -50%'});
+for(const i of['home','car','weight','parts-s','bluejays','dash','arcade','gallery','vote','lines','team','race','sponsors','faq','contact'])spy.observe($(i));
 addEventListener('resize',()=>curA&&sweep(curA));document.fonts&&document.fonts.ready.then(()=>curA&&sweep(curA));
 
 /* ---------- 20 metres in real time: hold to fire, the button becomes the progress bar ---------- */
@@ -172,7 +172,7 @@ sync();
 
 /* ---------- sponsor enquiry: bottom sheet on phones, centred modal on desktop ---------- */
 {const sh=$('sheet'),box=$('sh'),fbox=$('fbox'),home=fbox.parentNode;let ph=null;
- const openSheet=i=>{if(sh.open)return;$('t-sponsor').checked=true;if(i!=null){$('pack').selectedIndex=i+1;const r=$('tier-'+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}
+ const openSheet=i=>{if(sh.open)return;$('t-sponsor').checked=true;if(i!=null){$('pack').value=TIERS[i][0]+', PKR '+TIERS[i][1];const r=$('tier-'+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}
   if(val('brand')&&!val('org'))$('org').value=val('brand');
   $('shs').textContent=i!=null?TIERS[i][0]+' package, PKR '+TIERS[i][1]+' for one season':'Tell us about your brand';
   ph=document.createElement('div');ph.style.height=fbox.offsetHeight+'px';home.insertBefore(ph,fbox);$('shb').append(fbox);sync();
@@ -202,17 +202,18 @@ sync();
   ...PAINTS.map(p=>[p[1],'Paint finish','colour color paint finish',()=>{paint(p[0]);goTo('home')()}]),
   ['20 metre run','Against a hypercar, an F1 car and Usain Bolt','f1 bolt hypercar compare race run',goTo('dash')],
   ...[['grid','Grid race','reaction lights launch rivals gears'],['dodge','Dodge run','barriers canisters turbo steer'],['pit','Pit stop','wheels tyres record pit crew']].map(g=>[g[1],'Game',g[2]+' game play',goTo('arcade',()=>{const b=$('tabs').querySelector(`[data-g=${g[0]}]`);if(b.getAttribute('aria-pressed')!=='true')b.click()})]),
+  ['Blue Jays School System','Our title sponsor','blue jays bluejays title sponsor school hyderabad latifabad partner',goTo('bluejays')],
   ['Gallery','Studio pictures of the car','photos pictures renders images gallery favourites',goTo('gallery')],
   ['Colour vote','Vote for the colour of our car','vote poll colour color finish paint livery orange white chrome flame',goTo('vote')],
   ...TEAM.map((t,i)=>[t[1],t[2],'team member student',goTo('team',()=>flash(i))]),
   ['Mentors','Team','mentor coach guide',goTo('mentors')],
   ['Race Pakistan 2027','30 and 31 January 2027, Expo Centre Karachi','competition nuvex karachi expo date venue countdown event',goTo('race')],
   ['How the points are scored','The race','950 points scoring judges presentation portfolio',goTo('race')],
-  ...TIERS.map((t,i)=>[t[0]+' package','PKR '+t[1],'sponsor sponsorship price package tier',goTo('sponsors',()=>{const r=$('tier-'+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))})]),
+  ...TIERS.map((t,i)=>t[4]?[t[0]+' package','Taken by '+t[4],'sponsor sponsorship title package tier',goTo('bluejays')]:[t[0]+' package','PKR '+t[1],'sponsor sponsorship price package tier',goTo('sponsors',()=>{const r=$('tier-'+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))})]),
   ['Become a sponsor','Send us an enquiry','sponsor sponsorship enquiry brand partner',()=>window.NISMO.openSheet(null)],
   ['Contact us','Email, WhatsApp and Instagram','email whatsapp phone message instagram contact',goTo('contact')]];
  Object.assign(window.NISMO,{idx:IDX,goTo,segTo,PAINTS,TEAM,TIERS,STORY});
- const SUG=['The car in 3D','Grid race','Gallery','Inferno package','Contact us'].map(t=>IDX.find(x=>x[0]===t));
+ const SUG=['The car in 3D','Grid race','Gallery','Flame package','Contact us'].map(t=>IDX.find(x=>x[0]===t));
  const norm=s=>s.toLowerCase().replace(/₂/g,'2'),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const hl=(t,w)=>{const n=norm(t);let i=-1,len=0;for(const x of w){const k=n.indexOf(x);if(k>=0&&x.length>len){i=k;len=x.length}}return(i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+len))+'</mark>'+esc(t.slice(i+len))).replace(/₂/g,'<sub>2</sub>')};
  const score=(it,w)=>{const t=norm(it[0]),s=norm(it[1]+' '+it[2]);let sc=0;for(const x of w){if(t.startsWith(x))sc+=4;else if(t.split(/\s+/).some(y=>y.startsWith(x)))sc+=3;else if(t.includes(x))sc+=2;else if(s.includes(x))sc+=1;else return 0}return sc};
