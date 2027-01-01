@@ -34,17 +34,18 @@ function load(progress=()=>{}){if(cache){cache.then(()=>progress(1));return cach
   const e=new T.BufferGeometry();e.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));e.setAttribute('normal',new T.BufferAttribute(new Float32Array(PN),3));e.setAttribute('uv',new T.BufferAttribute(new Float32Array(PU),2));G.sponsor=e}
  G.gas=new T.LatheGeometry([[0,4.93],[.17,4.93],[.19,4.9],[.19,4.72],[.26,4.6],[.4,4.45],[.455,4.25],[.46,4],[.46,2.4]].map(v=>new T.Vector2(v[0],v[1])),36).rotateX(-Math.PI/2).translate(0,1.735,0);
  return G})()}
-/* Title sponsor plate: POWERED BY over the Blue Jays School System logo, on a white plate with a navy keyline. */
-const BJ_LOGO='img/bluejays-logo.png';
+/* Title sponsor: POWERED BY over the Blue Jays School System lettering, straight on the paint. */
+const BJ_LOGO='img/bluejays-neon.webp';
 function sponsorTex(){const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d'),t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;let logo=null;
  const rr=(X,Y,W,H,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()};
  const draw=()=>{x.clearRect(0,0,1024,256);
   if(window.__bjGrid){x.fillStyle='#fff';x.fillRect(0,0,1024,256);x.fillStyle='#000';x.font='bold 22px sans-serif';for(let i=0;i<=1024;i+=64){x.fillRect(i,0,3,256);x.fillText(i,i+4,22)}for(let j=0;j<=256;j+=32){x.fillRect(0,j,1024,3);x.fillText(j,4,j-4)}t.needsUpdate=true;return}
-  const P=window.__bjPlate||[196,32,736,188],cx=P[0]+P[2]/2;rr(P[0],P[1],P[2],P[3],24);x.fillStyle='#ffffff';x.fill();x.lineWidth=7;x.strokeStyle='#1e285a';x.stroke();
-  x.fillStyle='#1e285a';x.textAlign='center';x.textBaseline='middle';x.font='800 33px Archivo, sans-serif';try{x.letterSpacing='10px'}catch(e){}
-  x.fillText('POWERED BY',cx+5,P[1]+38);try{x.letterSpacing='0px'}catch(e){}
-  const top=P[1]+64,hh=P[1]+P[3]-18-top;
-  if(logo){const r=Math.min((P[2]-56)/logo.width,hh/logo.height),w=logo.width*r,h=logo.height*r;x.drawImage(logo,cx-w/2,top+hh/2-h/2,w,h)}
+  /* no plate: just POWERED BY and the Blue Jays lettering on the paint */
+  const P=window.__bjPlate||[196,30,736,192],cx=P[0]+P[2]/2;
+  x.textAlign='center';x.textBaseline='middle';x.font='800 30px Archivo, sans-serif';try{x.letterSpacing='10px'}catch(e){}
+  x.lineJoin='round';x.lineWidth=7;x.strokeStyle='#0b4fb3';x.strokeText('POWERED BY',cx+5,P[1]+22);x.fillStyle='#ffffff';x.fillText('POWERED BY',cx+5,P[1]+22);try{x.letterSpacing='0px'}catch(e){}
+  const top=P[1]+46,hh=P[1]+P[3]-top;
+  if(logo){const r=Math.min(P[2]/logo.width,hh/logo.height),w=logo.width*r,h=logo.height*r;x.drawImage(logo,cx-w/2,top+hh/2-h/2,w,h)}
   else{x.font='800 84px Archivo, sans-serif';x.fillStyle='#1496d7';x.fillText('BLUE JAYS',cx,top+hh/2)}
   t.needsUpdate=true};
  draw();if(document.fonts&&document.fonts.load)document.fonts.load('800 26px Archivo').then(draw,()=>{});
